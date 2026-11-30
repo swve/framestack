@@ -6,7 +6,8 @@ export const onRequest = defineMiddleware((context, next) => {
   if (pathname.length > 1 && pathname.endsWith("/")) {
     return new Response(null, {
       status: 308,
-      headers: { Location: (pathname.replace(/\/+$/, "") || "/") + search },
+      // Collapse leading slashes so "//evil.com/" can't become a protocol-relative redirect.
+      headers: { Location: "/" + pathname.replace(/^\/+/, "").replace(/\/+$/, "") + search },
     });
   }
   return next();
