@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "sass": "^1.32.13",
-    "vitest": "*",
+    "vitest": "^5.1.2",
     "wrangler": "^4.169.1"
   }
 }
