@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductBox from "../components/ProductBox.astro";
+import PagesLink from "../components/PagesLink.astro";
+import { dataProvider } from "../../services/dataProvider";
+import pagination from "../../services/pagination";
+
+const params = Astro.url.searchParams;
+// Missing params stay undefined (not null) so behaviour matches the Next page,
+// including the 500 when ?p= is absent.
+const p: any = params.get("p") ?? undefined;
+const type: any = params.get("type") ?? undefined;
+const query = params.get("query") ?? undefined;
+
+const provider = new dataProvider();
+const paginator = new pagination();
+const result = provider.search({ keyword: query, type, page: p });
+const tabPages = paginator.paginateBy(result.nbr, 9);
+
+// Next built these from { type, p: props.page, query }; props.page never existed.
+const typeHref = (t: string) =>
+  "/search?" + new URLSearchParams({ type: t, p: "", query: query ?? "" }).toString();
+---
+
+<Layout title="Search" desc="Search">
+  <div class="hero-build">
+    <span class="badge">Search</span>
+    <h1>Results for : {query}</h1>
+    <div class="types">
+      <a href={typeHref("*")}><span class="type-btn">All</span></a>
+      <a href={typeHref("frame")}><span class="type-btn">Frameworks</span></a>
+      <a href={typeHref("lib")}><span class="type-btn">Libraries</span></a>
+      <a href={typeHref("tools")}><span class="type-btn">Tools</span></a>
+    </div>
+  </div>
+  <div class="frame-def">
+    {result.result.map((item) => <ProductBox item={item} />)}
+  </div>
+  <PagesLink tabPages={tabPages} pageNbr={p} />
+</Layout>

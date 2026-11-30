@@ -2,33 +2,22 @@
   "name": "framestack",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "postbuild": "next-sitemap",
-    "start": "next start",
-    "test": "jest"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy",
+    "test": "vitest run"
   },
   "dependencies": {
-    "jmespath": "^0.15.0",
-    "link-check": "^4.5.4",
-    "next": "^12.1.0",
-    "next-plausible": "^3.1.4",
-    "next-sitemap": "^3.1.17",
-    "nextjs-progressbar": "^0.0.13",
-    "react": "^17.0.2",
-    "react-dom": "17.0.2",
-    "react-hover": "^2.0.0",
-    "sass": "^1.32.13"
+    "@astrojs/cloudflare": "^14.4.9",
+    "astro": "^7.4.13",
+    "jmespath": "^0.15.0"
   },
   "devDependencies": {
-    "@types/is-url": "^1.2.29",
-    "@types/jest": "^26.0.23",
-    "@types/mocha": "^8.2.2",
-    "@types/react": "^17.0.5",
-    "is-url": "^1.2.4",
-    "jest": "^26.6.3",
-    "ts-jest": "^26.5.6",
-    "typescript": "^4.2.4"
+    "sass": "^1.32.13",
+    "vitest": "*",
+    "wrangler": "^4.169.1"
   }
 }

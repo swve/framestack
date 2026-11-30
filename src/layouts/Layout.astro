@@ -1,0 +1,72 @@
+---
+import "../../styles/style.scss";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  desc: string;
+}
+
+const { title, desc } = Astro.props;
+
+// Same output as next-plausible's PlausibleProvider (selfHosted). On Vercel the
+// ANALYTICS_* values never reached the browser, so the live page loads
+// https://plausible.io/js/plausible.js without data-domain. Leaving both unset
+// keeps that behaviour.
+const analyticsDomain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN || undefined;
+const analyticsHost =
+  import.meta.env.PUBLIC_ANALYTICS_CUSTOM_DOMAIN || "https://plausible.io";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{title} | Framestack </title>
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={desc} />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <meta property="og:site_name" content="Framestack" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/img/framestack.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:url" content="/" />
+    <meta name="twitter:image" content="/img/framestack.png" />
+    <meta name="twitter:site" content="@graphicmade" />
+    <meta property="og:site_name" content="Framestack" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en-EN" />
+    <meta name="twitter:creator" content="@graphicmade" />
+    <meta name="theme-color" content="#6426ec" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png" />
+    <script
+      is:inline
+      async
+      defer
+      data-domain={analyticsDomain}
+      src={`${analyticsHost}/js/plausible.js`}></script>
+    <script is:inline>
+      window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }
+    </script>
+  </head>
+  <body>
+    <div id="__next">
+      <div>
+        <Header />
+        <slot />
+        <Footer />
+      </div>
+    </div>
+  </body>
+</html>

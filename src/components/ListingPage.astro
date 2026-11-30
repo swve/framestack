@@ -1,0 +1,63 @@
+---
+// Shared body of the /build/* and list pages (frameworks, libraries, tools).
+import Layout from "../layouts/Layout.astro";
+import ProductBox from "./ProductBox.astro";
+import HeroLinks from "./HeroLinks.astro";
+import PagesLink from "./PagesLink.astro";
+import { dataProvider } from "../../services/dataProvider";
+import pagination from "../../services/pagination";
+
+interface Props {
+  title: string;
+  desc: string;
+  badge: "Build" | "List";
+  heading: string;
+  /** /build/* pages: filter by tag, optionally narrowed by ?type= */
+  tag?: string;
+  /** list pages: filter by type */
+  type?: string;
+  /** show the All / Frameworks / Libraries / Tools buttons */
+  types?: boolean;
+}
+
+const { title, desc, badge, heading, tag, type: listType, types } = Astro.props;
+const path = Astro.url.pathname;
+const p = Astro.url.searchParams.get("p") ?? undefined;
+const type = Astro.url.searchParams.get("type") ?? undefined;
+
+const provider = new dataProvider();
+const paginator = new pagination();
+
+let result;
+if (listType) {
+  result = provider.getByType(listType, p ? p : 0);
+} else if (!type) {
+  result = provider.getByTags(tag, p ? p : 0);
+} else {
+  result = provider.getBy(tag, p ? p : 0, type);
+}
+
+const tabPages = paginator.paginateBy(result.nbr, 9);
+const items = result.result;
+---
+
+<Layout title={title} desc={desc}>
+  <div class="hero-build">
+    <span class="badge">{badge}</span>
+    <HeroLinks title={heading} />
+    {
+      types && (
+        <div class="types">
+          <a href={path + "?"}><span class="type-btn">All</span></a>
+          <a href={path + "?type=frame"}><span class="type-btn">Frameworks</span></a>
+          <a href={path + "?type=lib"}><span class="type-btn">Libraries</span></a>
+          <a href={path + "?type=tools"}><span class="type-btn">Tools</span></a>
+        </div>
+      )
+    }
+  </div>
+  <div class="frame-def">
+    {items.map((item) => <ProductBox item={item} />)}
+  </div>
+  <PagesLink tabPages={tabPages} pageNbr={p} />
+</Layout>

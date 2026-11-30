@@ -1,0 +1,9 @@
+---
+// Next's <Link href="?p=N"> resolved against the current path.
+const { tabPages, pageNbr } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<div class="pages">
+  {tabPages.map((page) => <a class={pageNbr == page ? "active-page" : ""} href={path + "?p=" + page}>{page}</a>)}
+</div>

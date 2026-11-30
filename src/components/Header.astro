@@ -1,0 +1,58 @@
+---
+const links = [
+  { href: "/frameworks", label: "frameworks" },
+  { href: "/libraries", label: "libraries" },
+  { href: "/tools", label: "tools" },
+  { href: "/build/cloud", label: "services" },
+];
+---
+
+<div>
+  <header>
+    <div class="menu">
+      <div class="top-info">
+        Framestack is now open source ✨ — <a target="_blank" rel="noreferrer" href="https://github.com/swve/framestack">GitHub Repository</a>
+      </div>
+      <div class="menu-top">
+        <div class="logo">
+          <a href="/"><img alt="Framestack logo" src="../img/logo.png" /></a>
+        </div>
+        <div class="links">
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="search">
+          <input id="search-input" placeholder="Search framestack" type="text" />
+          <div class="search_btn_info">
+            Press Enter To search <span class="material-icons">keyboard_return</span>
+          </div>
+        </div>
+        <div class="secondary">
+          <ul>
+            <li><a href="/about">about</a></li>
+            <li><a id="contribute" href="/contribute">contribute</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="menu-mobile">
+        <div class="mobile-links">
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="mobile-secondary"></div>
+      </div>
+    </div>
+    <div class="menuremp"></div>
+  </header>
+</div>
+
+<script>
+  const input = document.getElementById("search-input") as HTMLInputElement | null;
+  input?.addEventListener("keydown", (e) => {
+    if (e.keyCode == 13) {
+      window.location.href = "/search?type=*&p=0&query=" + input.value;
+    }
+  });
+</script>

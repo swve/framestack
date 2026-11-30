@@ -108,3 +108,8 @@ dist
 .DS_Store
 .AppleDouble
 .LSOverride
+# astro / wrangler
+.astro/
+.wrangler/
+.dev.vars
+.vitest/

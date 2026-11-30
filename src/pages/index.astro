@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductBox from "../components/ProductBox.astro";
+import { dataProvider } from "../../services/dataProvider";
+
+// Nine random entries on every request, like getInitialProps did.
+const provider = new dataProvider();
+const frameworks = provider.getAllWithLimit(9);
+---
+
+<Layout
+  title="Discover tools & libraries to build your projects"
+  desc="Collection of opensource libraries and frameworks and web and mobile tools to develop and make a project easily"
+>
+  <div class="hero">
+    <h1>Discover new ways to build things </h1>
+    <p>
+      Framestack is a free collection of frameworks/libraries and tools to build your next project without the hassle and in a record time 
+    </p>
+    <div class="builds">
+      <a class="build-btn" href="/build/web">Web</a>
+      <a class="build-btn" href="/build/mobile">Mobile apps</a>
+      <a class="build-btn" href="/build/api">APIs</a>
+      <a class="build-btn" href="/build/software">Software</a>
+      <a class="build-btn" href="/build/games">Games</a>
+      <a class="build-btn" href="/build/ai">AI/Machine Learning</a>
+      <a class="build-btn" href="/build/motion">Motion</a>
+      <a class="build-btn" href="/build/cloud">Cloud <span style="font-size:8px;color:#f9a911">New</span></a>
+    </div>
+  </div>
+  <div class="frame-layout">
+    {frameworks.map((item) => <ProductBox item={item} />)}
+  </div>
+</Layout>

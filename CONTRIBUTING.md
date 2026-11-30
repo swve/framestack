@@ -7,9 +7,9 @@ By participating in this project you agree to abide by its terms.
 
 Currently, the is split up into these categories:
 
-- **Components** : React UI Elements blocks
+- **Components** (`src/components`) : Astro UI blocks
 - **Data** : JSON files that contains the actual libraries/tools/tools, their tags, images icons & link to their respective websites
-- **Pages** : Static pages written in Typescript with React and NextJS (see Nextjs Docs)
+- **Pages** (`src/pages`) : Astro pages, rendered on Cloudflare Workers (see the Astro docs)
 - **Public** : Website static images & Ressources images
 - **Services** : Miscellaneous functions that pass data from the dataset to the visual side (Pages, React, HTML)
 - **Styles** : SCSS Styles

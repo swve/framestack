@@ -1,0 +1,6 @@
+---
+import ErrorPage from "../components/ErrorPage.astro";
+export const prerender = true;
+---
+
+<ErrorPage statusCode={404} message="This page could not be found" />

@@ -1,0 +1,17 @@
+---
+const { item } = Astro.props;
+---
+
+<div class="frame-box" id={item.link}>
+  <div class="data" id={item.link}>
+    <div class="title">{item.name}</div>
+    <div class="description">{item.mini_desc}</div>
+    <div class="tags"><span>{item.tags}</span></div>
+  </div>
+  <div class="second">
+    <div class="logo-frame"><img alt={item.name + " logo"} src={item.img_url} /></div>
+    <div class="link">
+      <a target="_blank" rel="noreferrer" href={item.link + "?ref=framestack"}><img alt="link-image" src="../img/link.png" /></a>
+    </div>
+  </div>
+</div>
